@@ -2,7 +2,7 @@
 
 **Candidate Name:** Pranav Dalal  
 **Institution & Roll Identifier:** VIT Bhopal University | `23BCG10113`  
-**GitHub Repository Link:** https://github.com/pranavd2204E/yubi-voice-safety  
+**GitHub Repository Link:** https://github.com/Pranavd2204/yubi-challenge 
 **Target Commit Hash:** See `git rev-parse HEAD` on `main` (verified upon push)
 
 ## 1. Problem Definition
