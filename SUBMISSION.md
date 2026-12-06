@@ -3,7 +3,7 @@
 **Candidate Name:** Pranav Dalal  
 **Institution & Roll Identifier:** VIT Bhopal University | `23BCG10113`  
 **GitHub Repository Link:** https://github.com/Pranavd2204/yubi-challenge 
-**Target Commit Hash:** See `git rev-parse HEAD` on `main` (verified upon push)
+**Target Commit Hash:** 2579a351889b0f7efe9869ddd05ff1ad9b867f5c
 
 ## 1. Problem Definition
 Autonomous voice agents handling financial servicing, onboarding, and collections risk leaking PII, omitting mandatory recording/AI disclosures, making unauthorized commitments, or obeying prompt-injection bypasses. At **100,000 daily calls** (~`1.16 calls/sec` average, ~`5.8–11.6 calls/sec` burst), manual sampling misses critical breaches. VoiceGuard AI continuously audits transcripts and call events while separating deterministic safety invariants from probabilistic AI signals.
