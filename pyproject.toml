@@ -1,0 +1,61 @@
+[project]
+name = "yubi-voice-safety"
+version = "1.0.0"
+description = "Production-style AI Voice Agent Safety & Invariant Verification Platform"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "alembic==1.14.0",
+    "celery==5.4.0",
+    "fastapi==0.115.6",
+    "httpx==0.28.1",
+    "huggingface-hub==0.27.0",
+    "prometheus-client==0.21.1",
+    "psycopg[binary]==3.2.3",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.1",
+    "python-json-logger==3.2.1",
+    "pyyaml==6.0.2",
+    "redis==5.2.1",
+    "sqlalchemy==2.0.36",
+    "torch==2.5.1",
+    "transformers==4.47.1",
+    "uvicorn[standard]==0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "fakeredis==2.26.2",
+    "hypothesis==6.122.3",
+    "locust==2.32.5",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "pytest-cov==6.0.0",
+    "ruff==0.8.4",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "load_tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]

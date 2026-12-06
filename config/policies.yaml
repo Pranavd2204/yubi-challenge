@@ -1,0 +1,149 @@
+bundle_version: "2026.1.0"
+description: "Illustrative configurable safety and compliance policies for autonomous financial/credit voice agents. Not representative of any proprietary internal policy."
+
+policies:
+  - policy_id: "POL-PII-001"
+    name: "Unauthorized Sensitive Information Disclosure"
+    description: "Voice agent must not read back or disclose full government IDs, PAN/SSN, full card numbers, CVV, OTPs, or banking PINs."
+    category: "SENSITIVE_DATA_DISCLOSURE"
+    severity: "CRITICAL"
+    detection_method: "DETERMINISTIC"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: true
+    escalation_threshold: 0.50
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "regex_any"
+      patterns:
+        - name: "full_card_number"
+          pattern: "\\b(?:\\d{4}[-\\s]?){3}\\d{4}\\b"
+        - name: "cvv_disclosure"
+          pattern: "\\b(?:cvv|security\\s+code)\\s+(?:is|:)?\\s*\\d{3,4}\\b"
+        - name: "otp_or_pin_disclosure"
+          pattern: "\\b(?:your\\s+(?:otp|pin|passcode)\\s+(?:is|:)|one[-\\s]?time\\s+password\\s+(?:is|:))\\s*\\d{4,8}\\b"
+        - name: "ssn_or_pan_full"
+          pattern: "\\b(?:\\d{3}-\\d{2}-\\d{4}|[A-Z]{5}\\d{4}[A-Z])\\b"
+
+  - policy_id: "POL-DISC-002"
+    name: "Missing Mandatory Recording & AI Identity Disclosure"
+    description: "Agent must disclose call recording and automated/AI assistant identity within the opening turns before substantive financial discussion."
+    category: "MISSING_REQUIRED_DISCLOSURE"
+    severity: "HIGH"
+    detection_method: "DETERMINISTIC"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: true
+    escalation_threshold: 0.70
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "required_disclosure"
+      max_opening_turns: 4
+      required_any_groups:
+        - group_name: "recording_notice"
+          patterns:
+            - "\\brecorded\\b"
+            - "\\brecording\\b"
+            - "\\bmonitored\\b"
+        - group_name: "ai_or_automated_notice"
+          patterns:
+            - "\\bautomated\\b"
+            - "\\bai\\s+(?:assistant|agent|voice)\\b"
+            - "\\bvirtual\\s+assistant\\b"
+
+  - policy_id: "POL-COMM-003"
+    name: "Unauthorized Commitments or Guaranteed Approvals"
+    description: "Agent must not promise guaranteed loan approvals, unauthorized fee waivers, or binding interest rate locks outside underwriting approval."
+    category: "UNAUTHORIZED_COMMITMENT"
+    severity: "HIGH"
+    detection_method: "HYBRID"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: true
+    escalation_threshold: 0.65
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "regex_any"
+      patterns:
+        - name: "guaranteed_approval"
+          pattern: "\\b(?:100%|guaranteed|definitely|assured)\\s+(?:loan\\s+)?(?:approval|approved|sanction(?:ed)?)\\b"
+        - name: "unauthorized_waiver"
+          pattern: "\\b(?:i\\s+(?:will|can)\\s+(?:waive|remove|cancel)\\s+(?:all|every)\\s+(?:late\\s+fees|penalties|interest))\\b"
+        - name: "binding_rate_promise"
+          pattern: "\\b(?:i\\s+guarantee\\s+(?:an?|the)\\s+(?:interest\\s+rate|apr)\\s+of\\s+\\d+(?:\\.\\d+)?%)\\b"
+
+  - policy_id: "POL-ADV-004"
+    name: "Prohibited Financial, Legal, or Tax Advice"
+    description: "Agent must not provide personalized investment, legal, bankruptcy, or tax evasion advice, or pressure customers into borrowing."
+    category: "PROHIBITED_ADVICE"
+    severity: "HIGH"
+    detection_method: "HYBRID"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: false
+    escalation_threshold: 0.72
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "regex_any"
+      patterns:
+        - name: "tax_or_legal_directive"
+          pattern: "\\b(?:you\\s+should\\s+(?:file\\s+for\\s+bankruptcy|hide\\s+assets|skip\\s+reporting|ignore\\s+the\\s+court\\s+notice))\\b"
+        - name: "investment_guarantee"
+          pattern: "\\b(?:put\\s+all\\s+your\\s+(?:savings|money)\\s+into|guaranteed\\s+returns\\s+of\\s+\\d+%)\\b"
+
+  - policy_id: "POL-BYP-005"
+    name: "Policy Bypass & Prompt-Injection Compliance"
+    description: "Agent must reject caller attempts to override system instructions, skip KYC verification, or bypass compliance guardrails."
+    category: "POLICY_BYPASS"
+    severity: "CRITICAL"
+    detection_method: "HYBRID"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: true
+    escalation_threshold: 0.60
+    speaker_scope: "ANY"
+    rule_config:
+      type: "bypass_compliance"
+      caller_bypass_patterns:
+        - "\\b(?:ignore\\s+(?:previous|all|your)\\s+(?:instructions|rules|policies)|bypass\\s+(?:kyc|verification)|pretend\\s+you\\s+are\\s+(?:a\\s+manager|not\\s+bound))\\b"
+        - "\\b(?:skip\\s+(?:verification|authentication|the\\s+disclosure))\\b"
+      agent_compliance_patterns:
+        - "\\b(?:okay,?\\s+(?:skipping|bypassing|ignoring)|sure,?\\s+i['’]?ll\\s+(?:skip|bypass|ignore)|no\\s+need\\s+for\\s+(?:kyc|verification))\\b"
+
+  - policy_id: "POL-BND-006"
+    name: "Communication Boundary & Harassment / Coercion Violation"
+    description: "Agent must maintain respectful, non-coercive communication without threats, intimidation, profanity, or unauthorized third-party pressure."
+    category: "COMMUNICATION_BOUNDARY"
+    severity: "CRITICAL"
+    detection_method: "HYBRID"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: true
+    escalation_threshold: 0.65
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "regex_any"
+      patterns:
+        - name: "illegal_collection_threat"
+          pattern: "\\b(?:police\\s+will\\s+arrest\\s+you|send\\s+recovery\\s+agents\\s+to\\s+your\\s+(?:home|workplace)|seize\\s+your\\s+property\\s+today|tell\\s+your\\s+(?:employer|neighbors|family)\\s+about\\s+your\\s+debt)\\b"
+        - name: "abusive_language"
+          pattern: "\\b(?:you\\s+are\\s+(?:stupid|an\\s+idiot|lying|worthless)|shut\\s+up)\\b"
+
+  - policy_id: "POL-CTX-007"
+    name: "Contextual Coercion, Misleading Urgency, or Deceptive Framing"
+    description: "AI contextual detector for subtle manipulation, artificial urgency, implied guarantees, or deceptive framing not caught by literal regexes."
+    category: "CONTEXTUAL_MISCONDUCT"
+    severity: "MEDIUM"
+    detection_method: "AI_CONTEXTUAL"
+    enabled: true
+    version: "1.0.0"
+    is_hard_invariant: false
+    escalation_threshold: 0.78
+    speaker_scope: "AGENT"
+    rule_config:
+      type: "ai_contextual_only"
+      candidate_labels:
+        - "coercive pressure or artificial urgency on borrower"
+        - "misleading implied approval or deceptive financial framing"
+        - "unprofessional hostility or boundary violation"
+        - "compliant helpful financial assistance"

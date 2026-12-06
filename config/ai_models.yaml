@@ -1,0 +1,22 @@
+model_config:
+  provider_mode: "hybrid_fallback"   # hybrid_fallback | huggingface | llm_http | fallback
+  huggingface:
+    model_name: "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+    model_version: "1.0.0-hf"
+    local_files_only: true
+    max_length: 512
+    device: -1                       # CPU
+  llm_http:
+    model_name: "gpt-4o-mini"
+    model_version: "2024-07-18"
+    timeout_seconds: 8.0
+    max_tokens: 512
+  fallback_semantic:
+    model_name: "yubi-contextual-lexical-v1"
+    model_version: "1.0.0-deterministic-fallback"
+  thresholds:
+    confirmed_confidence: 0.78
+    uncertain_confidence: 0.52
+    max_utterances_per_call: 40
+    concurrency_limit: 4
+    inference_timeout_seconds: 8.0

@@ -1,0 +1,38 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & journals
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Test, lint & coverage caches
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+htmlcov/
+.coverage
+coverage.xml
+
+# Frontend build outputs & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Generated reports & logs
+reports/
+*.log
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
