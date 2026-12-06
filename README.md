@@ -3,7 +3,7 @@
 - **Assignment:** Problem 4 – AI Voice Agent Safety & Invariant Verification
 - **Candidate Name:** Pranav Dalal
 - **Institution & Roll Identifier:** VIT Bhopal University | `23BCG10113`
-- **GitHub Repository:** https://github.com/pranavd2204E/yubi-voice-safety
+- **GitHub Repository:** https://github.com/Pranavd2204/yubi-challenge
 
 ---
 
